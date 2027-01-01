@@ -658,7 +658,7 @@
       transition: none !important;
     }
 
-    .pill-eitaa-icon {
+    .pill-eitaa-icon, .pill-rubika-icon {
       width: 19px;
       height: 19px;
       object-fit: contain;
@@ -815,6 +815,7 @@
     .btn-sms { background: linear-gradient(135deg, #ffea00, #ffd600, #ffc400); color: #111111 !important; }
     .btn-sms i { color: #111111 !important; font-size: 15px; }
     .btn-eitaa { background: linear-gradient(135deg, #e65100, #f57c00); }
+    .btn-rubika { background: linear-gradient(135deg, #7b2cbf, #5a189a); color: #fff !important; }
     .btn-telegram { background: linear-gradient(135deg, #0088cc, #00a8ea); color: #fff !important; }
     .btn-insta { background: linear-gradient(135deg, #f58529, #dd2a7b, #8134af, #515bd4); color: #fff !important; }
     .btn-insta i { font-size: 15px; }
@@ -975,7 +976,7 @@
       .action-btn.btn-copy-compact { padding: 9px 3px !important; font-size: 11px !important; gap: 3px !important; }
 
       .contact-glass-pill i { font-size: 17px; }
-      .pill-eitaa-icon { width: 17px; height: 17px; }
+      .pill-eitaa-icon, .pill-rubika-icon { width: 17px; height: 17px; }
       .contact-digits { font-size: 18px; letter-spacing: 1px; }
       .contact-eitaa-id { font-size: 14px; max-width: 190px; }
       .prof-presence-badge { padding: 7px 10px; margin-top: 10px; gap: 6px; }
@@ -1101,7 +1102,8 @@
       "حسین یزدی پور: 09121817241", "حمید کوزه گرها: 09123814368", "حمید ولدی: 09193827210",
       "حمیدرضا انصاری: 09390445124", "حمیرا فخاری: 09124810457", "حیدر قیاسی: 09127869073",
       "حمید عبداللهی فرد: 09199732607", "وحید عزیز خانی: 09127457241",
-      "مهزاد سیدحمزه: https://eitaa.com/Qpnuazadadmin", "پوریا دست افکن: https://eitaa.com/Poriyadastafkan",
+      "مهزاد سیدحمزه: https://eitaa.com/Qpnuazadadmin", "مهزاد سیدحمزه: 09124814540",
+      "پوریا دست افکن: https://eitaa.com/Poriyadastafkan",
       "سهیلا آقایاری: https://eitaa.com/Aghayarimasal", "سکینه حسن پور: https://eitaa.com/Hassanpoor55",
       "پروانه حسن زاده: https://eitaa.com/P_hasanzadeh",
       "خانم قدیم سرباز: 09192886035", "خانم ملکی: 09127820147", "مهدیه نجاتی: https://eitaa.com/nejatipnu",
@@ -1186,7 +1188,7 @@
       "معصومه طاهرخانی: https://eitaa.com/Masoometaherkhany",
       "سعید فلاح: https://eitaa.com/Ostad_Mr_Fallah",
       "حسن الهی فر: 09127400864",
-      "جعفر حسن رضایی: https://eitaa.com/joinchat/1638205204Cf188ca26e7",
+      "جعفر حسن رضایی: 09372317398",
       "مسعود اسکندری: https://eitaa.com/joinchat/1465714223C45b82d370f",
       "آمنه افتخاری: https://eitaa.com/joinchat/2077296166C34cb14c336",
       "کوروش رحمانی: https://eitaa.com/joinchat/122357286Cfa7b4157cf",
@@ -1206,11 +1208,13 @@
       "عادله سادات حسینی نسب: https://eitaa.com/joinchat/143198010C1f8d10b7a4",
       "ابراهیم سپهری: 09163442014",
       "حسین افتخاری: 09192576628",
-      "افسانه امیدی: 09126810585"
+      "افسانه امیدی: 09126810585",
+      "محمدرضا ماشین چی ها: 09131404446",
+      "ساناز تبریزی نژاد: https://rubika.ir/bimeiran_tabrizii",
+      "عباس غفوری: 09125819045"
     ];
 
     const instructorGroupProfiles = {
-      "جعفر حسن رضایی": "Mr Rezai",
       "مسعود اسکندری": "اسکندری",
       "آمنه افتخاری": "A E",
       "کوروش رحمانی": "k Rahmani",
@@ -1263,8 +1267,9 @@
       const rawContact = parts.slice(1).join(': ').trim();
       const isInstagram = rawContact.includes('instagram.com');
       const isTelegram = rawContact.includes('t.me/');
+      const isRubika = rawContact.includes('rubika.ir/');
       const isEitaaGroup = rawContact.includes('eitaa.com/joinchat/');
-      const isEitaa = !isInstagram && !isTelegram && !isEitaaGroup && rawContact.startsWith('http');
+      const isEitaa = !isInstagram && !isTelegram && !isRubika && !isEitaaGroup && rawContact.startsWith('http');
       
       let displayId = rawContact;
       if (isInstagram) {
@@ -1274,15 +1279,13 @@
         } catch(e) {
           displayId = rawContact;
         }
-      } else if (isTelegram) {
-        displayId = '@' + rawContact.split('/').filter(Boolean).pop();
-      } else if (isEitaa) {
+      } else if (isTelegram || isRubika || isEitaa) {
         displayId = '@' + rawContact.split('/').filter(Boolean).pop();
       } else if (isEitaaGroup) {
         displayId = 'گروه کلاسی استاد در ایتا';
       }
 
-      const phoneList = (!isEitaa && !isInstagram && !isTelegram && !isEitaaGroup && rawContact.includes(',')) 
+      const phoneList = (!isEitaa && !isInstagram && !isTelegram && !isRubika && !isEitaaGroup && rawContact.includes(',')) 
         ? rawContact.split(',').map(s => s.trim()).filter(Boolean) 
         : [];
 
@@ -1291,6 +1294,7 @@
         contact: rawContact,
         displayId: displayId,
         isEitaa: isEitaa,
+        isRubika: isRubika,
         isTelegram: isTelegram,
         isEitaaGroup: isEitaaGroup,
         instructorProfile: instructorGroupProfiles[rawName] || null,
@@ -1440,6 +1444,13 @@
               <span class="contact-eitaa-id">${prof.displayId}</span>
             </div>
           `;
+        } else if (prof.isRubika) {
+          contactContent = `
+            <div class="contact-glass-pill">
+              <img src="images/rubika-white.webp" class="pill-rubika-icon" alt="روبیکا">
+              <span class="contact-eitaa-id">${prof.displayId}</span>
+            </div>
+          `;
         } else if (prof.isEitaaGroup) {
           contactContent = `
             <div class="contact-glass-pill">
@@ -1490,6 +1501,15 @@
           actions.innerHTML = `
             <a href="${prof.contact}" target="_blank" class="action-btn btn-telegram">
               <i class="fa-brands fa-telegram"></i> ارسال پیام در تلگرام
+            </a>
+            <button class="action-btn btn-copy" onclick="handleCopyAction('${prof.displayId}', this)">
+              <i class="fa-regular fa-copy"></i> <span>کپی کردن</span>
+            </button>
+          `;
+        } else if (prof.isRubika) {
+          actions.innerHTML = `
+            <a href="${prof.contact}" target="_blank" class="action-btn btn-rubika">
+              <img src="images/rubika-white.webp" class="custom-nav-icon" alt="روبیکا"> ارسال پیام در روبیکا
             </a>
             <button class="action-btn btn-copy" onclick="handleCopyAction('${prof.displayId}', this)">
               <i class="fa-regular fa-copy"></i> <span>کپی کردن</span>
@@ -1565,6 +1585,7 @@
         const titleElement = cardParent ? cardParent.querySelector('.prof-name') : null;
         const digitsElement = pillElement ? pillElement.querySelector('.contact-digits, .contact-eitaa-id') : null;
         const eitaaIconImg = pillElement ? pillElement.querySelector('.pill-eitaa-icon') : null;
+        const rubikaIconImg = pillElement ? pillElement.querySelector('.pill-rubika-icon') : null;
 
         const span = btnElement.querySelector('span');
         const icon = btnElement.querySelector('i');
@@ -1587,6 +1608,7 @@
         if (titleElement) titleElement.classList.add('glow-text-green');
         if (digitsElement) digitsElement.classList.add('copied-glow');
         if (eitaaIconImg) eitaaIconImg.src = 'images/eitaa-green.webp';
+        if (rubikaIconImg) rubikaIconImg.src = 'images/rubika-green.webp';
 
         btnElement.classList.add('copied');
         if (span) span.innerText = 'کپی شد';
@@ -1600,6 +1622,7 @@
           if (titleElement) titleElement.classList.remove('glow-text-green');
           if (digitsElement) digitsElement.classList.remove('copied-glow');
           if (eitaaIconImg) eitaaIconImg.src = 'images/eitaa-orange.webp';
+          if (rubikaIconImg) rubikaIconImg.src = 'images/rubika-white.webp';
 
           btnElement.classList.remove('copied');
           if (span) span.innerText = originalText;
