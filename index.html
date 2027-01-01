@@ -797,18 +797,18 @@
     }
 
     .action-btn.btn-group-join {
-      flex: 3.2 1 0 !important;
-      padding: 11px 12px;
-      font-size: 13px;
+      flex: 1.65 1 0 !important;
+      padding: 11px 8px;
+      font-size: 12.5px;
       font-weight: 700;
-      gap: 7px;
+      gap: 6px;
     }
 
     .action-btn.btn-copy-compact {
-      flex: 1.1 1 0 !important;
+      flex: 1.25 1 0 !important;
       padding: 11px 6px;
-      font-size: 12.5px;
-      gap: 4px;
+      font-size: 12px;
+      gap: 5px;
     }
 
     .btn-call { background: linear-gradient(135deg, #1e90ff, #0056b3); }
@@ -972,8 +972,8 @@
       .arrow-tick { font-size: 9px; }
 
       .action-btn { padding: 9px 4px; font-size: 12px; gap: 4px; border-radius: 10px; }
-      .action-btn.btn-group-join { padding: 9px 8px !important; font-size: 11.5px !important; gap: 5px !important; }
-      .action-btn.btn-copy-compact { padding: 9px 3px !important; font-size: 11px !important; gap: 3px !important; }
+      .action-btn.btn-group-join { padding: 9px 6px !important; font-size: 10.5px !important; gap: 4px !important; }
+      .action-btn.btn-copy-compact { padding: 9px 4px !important; font-size: 10.5px !important; gap: 3px !important; }
 
       .contact-glass-pill i { font-size: 17px; }
       .pill-eitaa-icon, .pill-rubika-icon { width: 17px; height: 17px; }
@@ -1141,7 +1141,8 @@
       "فرشاد فصاحت: 09021822317", "فرشید سرفراز: 09123708630", "فریبا بهرامی ایوانکی: 09128805635",
       "فریبرز محرمخانی: 09190451224", "فریدون جعفری: 09126811724", "فریدون شعبانی: 09127872434",
       "فهیمه رحمانی: 09128827016", "لیلا سلطانی: 09163646850",
-      "لیلا مهدی بیگی: 09128825494", "لیلا نیکو: https://eitaa.com/l_nikoo1356", "مجتبی انصاریان: 09124796670",
+      "لیلا مهدی بیگی: 09128825494", "لیلا نیکو: https://eitaa.com/l_nikoo1356", "لیلا نیکو: 09192880622",
+      "مجتبی انصاریان: 09124796670",
       "محسن حاجی سید جوادی: 09122812144", "محسن حیدری: 09121818868",
       "محمد بامدادی: 09100928340", "محمد جعفر حیدری: 09125002873", "محمد خزایی: 09359345958",
       "محمد رحمنی: 09127886615", "محمد ربیعی: 09106176757", "محمد علی کریمی: 09196436176",
@@ -1212,7 +1213,9 @@
       "محمدرضا ماشین چی ها: 09131404446",
       "ساناز تبریزی نژاد: 09191850746",
       "عباس غفوری: 09125819045",
-      "زینب قراخانی: https://eitaa.com/Zeinab_Qa"
+      "زینب قراخانی: https://eitaa.com/Zeinab_Qa",
+      "هدیه احمدپور: https://eitaa.com/Ahmadpour2019",
+      "فاطمه شیرمحمدی: https://eitaa.com/@akenaz1"
     ];
 
     const instructorGroupProfiles = {
@@ -1276,12 +1279,13 @@
       if (isInstagram) {
         try {
           const cleanPath = rawContact.split('?')[0].split('/').filter(Boolean).pop();
-          displayId = '@' + cleanPath;
+          displayId = cleanPath.startsWith('@') ? cleanPath : '@' + cleanPath;
         } catch(e) {
           displayId = rawContact;
         }
       } else if (isTelegram || isRubika || isEitaa) {
-        displayId = '@' + rawContact.split('/').filter(Boolean).pop();
+        const lastPart = rawContact.split('/').filter(Boolean).pop();
+        displayId = lastPart.startsWith('@') ? lastPart : '@' + lastPart;
       } else if (isEitaaGroup) {
         displayId = 'گروه کلاسی استاد در ایتا';
       }
@@ -1522,7 +1526,7 @@
               <img src="images/eitaa-white.webp" class="custom-nav-icon" alt="ایتا"> عضویت در گروه و ارتباط با استاد
             </a>
             <button class="action-btn btn-copy btn-copy-compact" onclick="handleCopyAction('${prof.contact}', this)">
-              <i class="fa-regular fa-copy"></i> <span>کپی کردن</span>
+              <i class="fa-regular fa-copy"></i> <span>کپی کردن لینک گروه</span>
             </button>
           `;
           if (prof.instructorProfile) {
